@@ -1,0 +1,11 @@
+<header
+  class="fixed inset-x-0 top-0 z-50 border-b transition-all duration-300"
+  [class]="isScrolled() ? 'border-ink/10 bg-white/85 backdrop-blur-lg' : 'border-transparent bg-transparent'"
+>
+  <div
+    class="mx-auto flex w-full max-w-3xl items-center justify-center px-5 transition-all duration-300 md:px-8"
+    [class]="isScrolled() ? 'h-16' : 'h-20'"
+  >
+    <img src="images/logo.png" [alt]="site.name" width="197" height="28" class="h-6 w-auto md:h-7" />
+  </div>
+</header>

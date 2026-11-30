@@ -1,0 +1,18 @@
+<!-- Composition du flyer : arc rouge en haut à gauche et en bas à droite, drone en haut à droite, appareil photo en bas à gauche.
+     Pour les arcs, border-N = N pixels d'épaisseur ; les décalages négatifs règlent la part visible. -->
+<div class="absolute -top-56 -left-56 size-80 rounded-full border-30 border-brand motion-safe:animate-spin-slow md:-top-122 md:-left-122 md:size-160 md:border-60"></div>
+<div class="absolute -right-56 -bottom-56 size-80 rounded-full border-30 border-brand motion-safe:animate-spin-slow md:-right-122 md:-bottom-122 md:size-160 md:border-60"></div>
+
+<!-- Stickers : cachés sur l'écran de remerciement -->
+@if (!pageState.hideDecor()) {
+  <!-- Drone : sur mobile, il s'efface dès que la page défile et revient en haut de page -->
+  <img
+    src="images/drone.png"
+    alt=""
+    width="756"
+    height="550"
+    class="absolute top-6 -right-8 w-36 transition-opacity duration-500 md:top-20 md:motion-safe:animate-float md:w-60 lg:w-72"
+    [class.max-md:opacity-0]="scrolled()"
+  />
+  <img src="images/camera.png" alt="" width="520" height="695" class="absolute -bottom-6 -left-2 w-24 md:w-36 lg:w-44" />
+}
